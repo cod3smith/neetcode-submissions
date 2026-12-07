@@ -1,0 +1,15 @@
+from collections import Counter
+
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if Counter(s) != Counter(t):
+            return False
+
+        count = [0] * 26
+
+        for char_s, char_t in zip(s, t):
+            count[ord(char_s) - ord('a')] += 1
+            count[ord(char_t) - ord('a')] -= 1
+
+        return all(value == 0 for value in count)
+        
